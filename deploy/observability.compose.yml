@@ -1,0 +1,9 @@
+services:
+  observability-placeholder:
+    image: alpine:3.20
+    command: ["true"]
+    profiles: ["placeholder"]
+
+networks:
+  default:
+    name: ragops_net

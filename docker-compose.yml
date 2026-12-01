@@ -1,0 +1,8 @@
+include:
+  - deploy/data.compose.yml
+  - deploy/answer.compose.yml
+  - deploy/observability.compose.yml
+
+networks:
+  default:
+    name: ragops_net
