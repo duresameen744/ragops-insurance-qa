@@ -37,17 +37,24 @@ services:
       - qdrant1
 
   embedding:
-    build:
+      embedding:
+      build:
       context: ..
       dockerfile: services/embedding/Dockerfile
-    ports:
+      ports:
       - "8001:8001"
+      environment:
+      - SERVICE_NAME=embedding
+      volumes:
+      - hf_models:/models
 
 volumes:
+  volumes:
   qdrant1_data:
   qdrant2_data:
   qdrant3_data:
-
+  hf_models:
+  
 networks:
   default:
     name: ragops_net
