@@ -1,23 +1,23 @@
 services:
   qdrant1:
     image: qdrant/qdrant:v1.12.4
+    restart: unless-stopped
     environment:
       - QDRANT__CLUSTER__ENABLED=true
     command: ./qdrant --uri http://qdrant1:6335
     ports:
       - "6333:6333"
-    restart: unless-stopped
     volumes:
       - qdrant1_data:/qdrant/storage
 
   qdrant2:
     image: qdrant/qdrant:v1.12.4
+    restart: unless-stopped
     environment:
       - QDRANT__CLUSTER__ENABLED=true
     command: ./qdrant --bootstrap http://qdrant1:6335 --uri http://qdrant2:6335
     ports:
       - "6335:6333"
-    restart: unless-stopped
     volumes:
       - qdrant2_data:/qdrant/storage
     depends_on:
@@ -25,36 +25,35 @@ services:
 
   qdrant3:
     image: qdrant/qdrant:v1.12.4
+    restart: unless-stopped
     environment:
       - QDRANT__CLUSTER__ENABLED=true
     command: ./qdrant --bootstrap http://qdrant1:6335 --uri http://qdrant3:6335
     ports:
       - "6337:6333"
-    restart: unless-stopped
     volumes:
       - qdrant3_data:/qdrant/storage
     depends_on:
       - qdrant1
 
   embedding:
-      embedding:
-      build:
+    build:
       context: ..
       dockerfile: services/embedding/Dockerfile
-      ports:
+    restart: unless-stopped
+    ports:
       - "8001:8001"
-      environment:
+    environment:
       - SERVICE_NAME=embedding
-      volumes:
+    volumes:
       - hf_models:/models
 
 volumes:
-  volumes:
   qdrant1_data:
   qdrant2_data:
   qdrant3_data:
   hf_models:
-  
+
 networks:
   default:
     name: ragops_net
